@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the number game 🎮</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0a0010;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Share Tech Mono', monospace;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(138, 43, 226, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(138, 43, 226, 0.07) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 50%, rgba(100, 0, 180, 0.18) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        h1,h6 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #bf80ff;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        h6{
+           font-size: .8rem;
+            font-weight: 900; 
+        }
+
+        #GuessNumber {
+            display: block;
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto 1rem;
+            background: rgba(20, 0, 40, 0.8);
+            border: 1.5px solid rgba(160, 80, 255, 0.5);
+            border-radius: 8px;
+            color: #e0b0ff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 0.75rem 1rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            letter-spacing: 0.15em;
+            -moz-appearance: textfield;
+        }
+
+        #GuessNumber::-webkit-inner-spin-button,
+        #GuessNumber::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        #GuessNumber:focus {
+            border-color: rgba(120, 220, 255, 0.8);
+            box-shadow: 0 0 0 3px rgba(80, 180, 255, 0.12);
+        }
+
+        #GuessNumber::placeholder {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto 1.5rem;
+            background: rgba(100, 0, 180, 0.35);
+            border: 1.5px solid rgba(180, 80, 255, 0.7);
+            border-radius: 8px;
+            color: #d090ff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 0.85rem 1rem;
+            cursor: pointer;
+            transition: background 0.18s, border-color 0.18s, transform 0.1s;
+        }
+
+        button:hover {
+            background: rgba(130, 30, 220, 0.55);
+            border-color: rgba(200, 120, 255, 0.9);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        #result {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: #80d0ff;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        #score {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #a060ff;
+            letter-spacing: 0.15em;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Guess the number</h1>
+    <h6>HINT: Number between 1 to 10 🎯 </h6>
+    <input type="number" id="GuessNumber" placeholder="Enter a number">
+    <button onClick="check()">Check</button>
+    <p id="result">You are Correct 🥳/Wrong ❌</p>
+    <p id="score">Score:10 ❤️</p>
+    <script>
+        // Select input box 
+        let guessNumber = document.getElementById("GuessNumber");
+        let result = document.getElementById("result");
+        let score = document.getElementById("score");
+        let randomNumber = Math.floor(Math.random() * 10) + 1;
+        let totalScore = 10;
+
+        function check() {
+            if(guessNumber.value ===""){
+                alert("Please enter a number");
+                return;
+            }
+            let enteredNumber = Number(guessNumber.value);
+            if (randomNumber == enteredNumber) {
+                console.log("Right");
+                result.textContent = "🥳 Correct";
+                alert("YOU WON...🥳🥳🥳");
+                restartGame();
+            }
+
+            else {
+                totalScore = totalScore - 1;
+
+                score.textContent = "score : " + totalScore;
+                result.textContent = "❌ Wrong";
+                if (totalScore == 0) {
+                    alert("Game Over!!!💔 restart again🔄️");
+                    restartGame();
+                }
+            }
+        }
+        function restartGame() {
+            totalScore = 10;
+            randomNumber = Math.floor(Math.random() * 10) + 1;
+
+            score.textContent = "Score: " + totalScore;
+            result.textContent = "Start guessing...";
+            guessNumber.value = "";
+        }
+    </script>
+</body>
+
+</html>
